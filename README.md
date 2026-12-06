@@ -9,13 +9,14 @@ Setiap script dibuat terpisah sesuai fungsinya masing-masing sehingga mudah diuj
 
 | Nama Script | Fungsi Utama |
 | :--- | :--- |
-| **`main.sh`** | Runner pengontrol utama dengan **Menu Interaktif** [0-7]. |
+| **`main.sh`** | Runner pengontrol utama dengan **Menu Interaktif** [0-8]. |
 | **`unlock_screen.sh`** | Mengecek kondisi daya layar (mati/menyala/terkunci), menekan tombol Power jika mati, dan memasukkan PIN `900000` jika layar terkunci. |
 | **`lock_screen.sh`** | Mengecek status layar. Jika menyala, menekan tombol Power untuk mematikan/mengunci layar kembali agar baterai hemat. |
 | **`enable_hotspot.sh`** | Memeriksa status hotspot, membuka menu pengaturan Hotspot Pribadi Realme UI, dan mengaktifkan toggle switch hingga terdeteksi aktif. |
 | **`disable_hotspot.sh`** | Memeriksa status hotspot, membuka menu pengaturan Hotspot Pribadi Realme UI, dan mematikan switch hingga nonaktif. |
 | **`toggle_airplane.sh`** | Mengaktifkan dan menonaktifkan Mode Pesawat secara otomatis (jeda 3 detik) untuk merefresh jaringan & mengganti IP seluler. |
 | **`check_status.sh`** | Memeriksa dan menampilkan laporan status akhir (Hotspot, IP Gateway, kondisi layar, dan level baterai). |
+| **`combo_airplane_hotspot.sh`** | Combo: refresh IP lewat Mode Pesawat, lalu buka kunci layar, nyalakan Hotspot, dan cek status. WiFi dipulihkan otomatis bila ikut mati. |
 
 ---
 
@@ -50,9 +51,10 @@ Akan tampil menu interaktif:
   [5] Toggle Mode Pesawat / Ganti IP  (toggle_airplane.sh)
   [6] Cek Status Perangkat & Jaringan (check_status.sh)
   [7] Jalankan Otomasi Penuh          (Unlock -> Hotspot -> Lock)
+  [8] Combo: Refresh IP + Hotspot ON  (combo_airplane_hotspot.sh)
   [0] Keluar
 ==========================================================
-Pilih menu [0-7]: 
+Pilih menu [0-8]: 
 ```
 
 ### 2. Menjalankan Langsung via Argumen atau Script Terpisah
@@ -65,6 +67,7 @@ Jika ingin menjalankan modul secara mandiri tanpa menu interaktif:
 ./disable_hotspot.sh
 ./toggle_airplane.sh
 ./check_status.sh
+./combo_airplane_hotspot.sh
 
 # Atau lewat argumen main.sh:
 ./main.sh 1    # Buka Kunci Layar
@@ -74,4 +77,5 @@ Jika ingin menjalankan modul secara mandiri tanpa menu interaktif:
 ./main.sh 5    # Toggle Mode Pesawat (Ganti IP)
 ./main.sh 6    # Cek Status
 ./main.sh 7    # Jalankan Semua Alur (Unlock -> Hotspot -> Lock)
+./main.sh 8    # Combo: Refresh IP (Airplane) + Hotspot ON
 ```

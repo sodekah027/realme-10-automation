@@ -111,9 +111,10 @@ show_menu() {
     echo "  [5] Toggle Mode Pesawat / Ganti IP  (toggle_airplane.sh)"
     echo "  [6] Cek Status Perangkat & Jaringan (check_status.sh)"
     echo "  [7] Jalankan Otomasi Penuh          (Unlock -> Hotspot -> Lock)"
+    echo "  [8] Combo: Refresh IP + Hotspot ON  (combo_airplane_hotspot.sh)"
     echo "  [0] Keluar"
     echo "=========================================================="
-    printf "Pilih menu [0-7]: "
+    printf "Pilih menu [0-8]: "
 }
 
 # Eksekusi langsung jika menggunakan argumen CLI
@@ -147,8 +148,12 @@ if [ "$#" -gt 0 ]; then
             run_all
             exit $?
             ;;
+        8|combo)
+            run_script "combo_airplane_hotspot.sh" "Combo: Refresh IP + Hotspot ON"
+            exit $?
+            ;;
         *)
-            echo "Penggunaan: ./main.sh [1-7] atau jalankan tanpa argumen untuk menu interaktif."
+            echo "Penggunaan: ./main.sh [1-8] atau jalankan tanpa argumen untuk menu interaktif."
             exit 1
             ;;
     esac
@@ -184,6 +189,9 @@ while true; do
         7)
             run_all
             ;;
+        8)
+            run_script "combo_airplane_hotspot.sh" "Combo: Refresh IP + Hotspot ON"
+            ;;
         0|q|Q)
             echo ""
             echo "Keluar."
@@ -191,7 +199,7 @@ while true; do
             ;;
         *)
             echo ""
-            echo "[!] Pilihan tidak valid. Silakan pilih 0 sampai 7."
+            echo "[!] Pilihan tidak valid. Silakan pilih 0 sampai 8."
             ;;
     esac
 
